@@ -21,14 +21,17 @@ A matching version label alone is not sufficient. Replaced executables and patch
 6. Connect the headset through the PC VR application you intend to use. Follow the connection setup below.
 7. Open **Contracts VR Settings**, check the game path, choose **Automatic** or your specific connection profile, and click **Check headset**. Click **Save & play** when the check passes.
 
-The launcher installs the bundled DXVK wrapper reversibly into the selected game folder when starting the game. It keeps a backup of the previous wrapper state. It does not replace `HitmanContracts.exe`.
+For a portable build, extract the package to a separate folder and run
+`ContractsVR.exe`. When you select DXVK or D3D9On12 in a package that
+includes it, the launcher backs up the existing renderer before copying the
+wrapper into the game folder.
 
 ## Headset connection profiles
 
 | Profile | Setup |
 | --- | --- |
-| Automatic | Start your PC VR application and connect the headset. The launcher checks Meta first, then the available OpenXR runtime. Use an explicit profile when more than one application is installed and you want a particular one. |
-| Quest Link / Air Link (Meta) | Install Meta Quest Link on the PC, connect by cable or Air Link, and enter the PC VR environment in the headset. This path uses the installed Meta runtime. |
+| Automatic | Start your PC VR application and connect the headset. If the package contains the native Meta host, the launcher checks it before the active OpenXR runtime. Use an explicit profile when more than one application is installed and you want a particular one. |
+| Quest Link / Air Link | Connect the headset to Meta Quest Link. Set Quest Link as the active OpenXR runtime for the standard package. The explicit Meta profile uses the optional native Meta host. |
 | Virtual Desktop / VDXR | Start Virtual Desktop Streamer, connect from the headset, and use VDXR for the PC VR session. Select the Virtual Desktop profile; the launcher finds the installed 64-bit VDXR manifest. Meta Quest Link is not required for this path. |
 | SteamVR (OpenXR) | Start SteamVR and wait until the headset/controllers are ready, then select the SteamVR profile. The launcher finds the installed 64-bit SteamVR OpenXR manifest. |
 | OpenXR | Connect the headset through its PC software. This profile uses the active OpenXR runtime or a runtime JSON manifest selected in settings. The runtime must support D3D11 and tracked controllers. |
@@ -45,11 +48,15 @@ The game resolution is preserved automatically, including a supported high-resol
 
 The settings window displays the selected game's INI resolution. If Steam and the mod seem different, check that both start the same game installation and use the same Windows account without administrator mode. The launcher warns when a separate Windows VirtualStore copy of the INI exists; it does not merge or delete either copy. The support report includes captured frame dimensions, which may differ from the requested INI value if the game or a resolution mod changes them.
 
-**D3D9On12 (DirectX 12)** is the default and the fastest option in the recorded RTX 4060 tests. **Original (DirectX 8)** is the compatibility option; **DXVK (Vulkan)** is another alternative. The settings compare approximate gains from a 4K example, not a guarantee for every scene or system. Original restores the exact files saved before the mod installed DXVK, which may include Steam's WineD3D or an existing custom renderer. On a clean game without a backup it leaves the existing renderer alone. Unknown replacements or a missing backup are reported rather than overwritten. Close the game before switching. Performance and visual results vary; this is a comparison option, not a promise that every renderer is tested on every GPU. VSync is disabled through DXVK configuration; the previous WineD3D path uses its supported swap control when available, while Windows composition can still affect presentation.
+**Original (DirectX 8)** is available in the base package. It preserves the
+current renderer or restores the backed-up files when switching from a
+renderer installed by the mod. **Original (DirectX 8 + Windows Graphics Capture)**
+is a separate windowed capture option. **DXVK (Vulkan)** and **D3D9On12 (DirectX
+12)** are available in packages that include them. The On12 package selects
+On12 on fresh installs and checks device compatibility before changing game
+files. Performance varies by scene and system.
 
-On **Modifiers**, **Enable cheats and console** enables the game's native cheat commands. **Start with the mission selector** opens the original level selection scene instead of the startup sequence. Changes apply on the next mod launch; selecting a different game path reloads that installation's options. Existing custom startup scenes are preserved unless you explicitly change the mission selector option. No save files or executable bytes are modified.
-
-D3D9On12 is the default renderer in this package. Its compatibility probe runs before game DLL changes; select Original (DirectX 8) if your system does not support it. When DXVK is selected, the launcher disables its VSync presentation wait. This does not disable the headset runtime's refresh timing or reprojection.
+In the launcher's **Modifiers** page, **Enable cheats and console** enables the game's native cheat commands. **Start with the mission selector** opens the original level selection scene on startup. These two changes apply on the next launch.
 
 The game is routed to the selected headset/runtime's audio endpoint. The launcher does not switch the Windows default speaker or microphone. If headset audio is unavailable or ambiguous, it reports that problem instead of silently choosing desktop speakers. Reconnect the selected PC VR application and check its headset audio output before retrying.
 
@@ -62,7 +69,7 @@ To move an installed copy, choose another separate mod folder. The installer ins
 Close the old launcher, game and VR host before updating or moving the mod. They are never terminated automatically. Choose separate folders outside the game and Windows directories, without nesting the new mod folder inside the old one or using a junction/symbolic link. After moving, use the updated shortcuts.
 
 
-The release defaults are **Crosshair off** and **Controller help on**. Review the Modifiers page after an update.
+**Crosshair** is off and **Physical reload** is on by default. Change these under **Options > VR Settings** in the game.
 
 ## Removing the mod
 
@@ -72,7 +79,7 @@ The game-folder DXVK wrapper is managed separately from the installed mod files.
 
 ## Optional GPU review backend
 
-A package that includes **D3D9On12 GPU transport** exposes it as an optional renderer. D3D9On12 is selected by default; Original and DXVK remain available. This backend requires a suitable Windows D3D9On12/D3D12 driver, D3D11 shared fences and Microsoft's **x86 D3DX9_43** runtime. The launcher runs an image-sharing compatibility check before modifying game DLLs. Failure leaves the game unchanged; details are in `ContractsVRLauncher.log`. The standalone `renderer-on12-x86/CheckOn12.exe` works without a headset.
+A package that includes **D3D9On12 GPU transport** exposes it as an optional renderer. D3D9On12 is selected by default; Original remains available. DXVK requires its own optional renderer files. This backend requires a suitable Windows D3D9On12/D3D12 driver, D3D11 shared fences and Microsoft's **x86 D3DX9_43** runtime. The launcher runs an image-sharing compatibility check before modifying game DLLs. Failure leaves the game unchanged; details are in `ContractsVRLauncher.log`. The standalone `renderer-on12-x86/CheckOn12.exe` works without a headset.
 
 The game and VR runtime must use the same GPU. Unsupported sharing uses CPU capture. This version has been physically checked on RTX 4060 only; support and performance on AMD, Intel, other Windows versions and actual headset runtimes remain subject to testing. Close the game before selecting another renderer. `Restore-Contracts-On12.cmd` restores the previous D3D8 file without a headset.
 

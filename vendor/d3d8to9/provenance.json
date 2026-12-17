@@ -1,0 +1,10 @@
+{
+  "upstream": "https://github.com/crosire/d3d8to9",
+  "commit": "255338f698c8270b537f0a91a13f795f4f988250",
+  "license": "BSD-2-Clause",
+  "changes": [
+    "Explicit Microsoft D3D9On12 creation in Direct3DCreate8",
+    "Process-scoped VSync override after presentation parameter conversion",
+    "Honor explicit DISCARD for small default-pool dynamic vertex buffers without requiring WRITEONLY"
+  ]
+}

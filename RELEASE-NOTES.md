@@ -8,9 +8,21 @@ time; the current-status section takes precedence.
 
 ## Current published release
 
-**0.1.0.16 Review**, **5 November 2026**:
-[download and release assets](https://github.com/andreystashev/hitman-contracts-vr-showcase/releases/tag/v0.1.0.16-review).
-It is a published prerelease, not a final stable release.
+**0.1.0.17 Review** · **18 December 2026** · [Installer and source](https://github.com/andreystashev/hitman-contracts-vr/releases/tag/v0.1.0.17-review)
+
+- Reworked physical reloading, including how magazines detach and seat, how the support hand handles ammunition, and how weapon actions compete with a foregrip. The **Physical reload** setting is on by default. Turn it off to reload the right weapon with **A** and the left with **X**.
+- Moved most supported scripted actions and conversations into the first-person VR view. Fixed-camera cinematics still play on a virtual screen.
+- Adapted the game's action list, health and alert indicator, and inventory for VR. Menu stick input advances one row at a time, and in-game VR settings use the game's highlight and selection sound.
+- Improved per-hand pickup, weapon handoffs, support grips and shoulder storage. Native inventory and context actions participate in mission progression.
+- Improved performance and stability of stereo rendering and frame transfer. Updated the handling of NPC animations, hand contact and native interaction transitions.
+- Record captures the composed first-person view and audio at 1080p60 or 4K60. Capture timestamps and asynchronous encoder input reduce repeat frames caused by encoder stalls.
+- Published the mod source under MIT with separate third-party licenses, a standalone launcher built from this checkout, and tests under `tests/`.
+
+The Windows installer includes the OpenXR host, Original, Original with Windows Graphics Capture, DXVK and D3D9On12. Game copies and headset runtimes are supplied by the player. Tests cover installer upgrade and relocation, native adapters and renderer selection. Mission, headset and driver combinations still vary in performance and compatibility.
+
+## Previous review release
+
+**0.1.0.16 Review**, **5 November 2026**. [Download and release assets](https://github.com/andreystashev/hitman-contracts-vr/releases/tag/v0.1.0.16-review)
 
 Installer: `ContractsVR-0.1.0.16-Setup.exe`. Its size and SHA256 are recorded in
 `release.json` and the `.sha256` asset beside the installer. Previous release
@@ -90,7 +102,7 @@ Automated build, controller, launcher and installer checks passed. A successful 
 
 ## Update in 0.1.0.13
 
-This is a fix update to the Review Version. Close the game and old launcher, then run the new installer. Use **Settings > Support > Create support report** for a local diagnostic ZIP; [usage instructions](https://github.com/andreystashev/hitman-contracts-vr-showcase/blob/main/TROUBLESHOOTING.md#creating-and-sharing-a-support-report) explain the process. Nothing is uploaded automatically.
+This is a fix update to the Review Version. Close the game and old launcher, then run the new installer. Use **Settings > Support > Create support report** for a local diagnostic ZIP; [usage instructions](https://github.com/andreystashev/hitman-contracts-vr/blob/main/TROUBLESHOOTING.md#creating-and-sharing-a-support-report) explain the process. Nothing is uploaded automatically.
 
 - Local support report button with allowlisted technical fields and no automatic upload. Raw logs, paths, personal/device identifiers and memory dumps are excluded.
 - Startup phase and bounded exception observations to diagnose failures before the VR host starts.
@@ -121,7 +133,7 @@ Not all VR features are implemented or polished. Weapon swapping/dropping and im
 
 The user reported Meta and Virtual Desktop tests with the rendering fixes. Recorded sessions cover Meta D3D9On12/DXVK and Virtual Desktop D3D9On12/DXVK/Original; one intended Meta Original run actually selected D3D9On12, so Meta Original coverage is missing. SteamVR headset gameplay and every headset/controller combination remain unverified. Please include your selected profile, runtime and controller model when reporting results.
 
-See the [installation guide](INSTALLATION.md), [controls](CONTROLS.md) and [troubleshooting guide](TROUBLESHOOTING.md). The public project is [Hitman: Contracts VR Showcase](https://github.com/andreystashev/hitman-contracts-vr-showcase).
+See the [installation guide](INSTALLATION.md), [controls](CONTROLS.md) and [troubleshooting guide](TROUBLESHOOTING.md). The public project is [Hitman: Contracts VR Showcase](https://github.com/andreystashev/hitman-contracts-vr).
 
 ## Performance evidence for 0.1.0.15
 
@@ -156,7 +168,7 @@ D3D9On12; it must not be reported as Meta Original coverage.
 No controlled combat or identical complete 0.1.0.14/0.1.0.15 headset comparison
 is available. These figures do not establish a universal upgrade percentage.
 Raw measurement JSON remains in the private development repository's
-`tools-read/results/`; public notes summarize the evidence without publishing
+local reports; these notes summarize the evidence without publishing
 private captures or machine paths.
 
 ## Validation of 0.1.0.16

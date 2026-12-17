@@ -62,21 +62,23 @@ Confirm your selected PC VR connection is active and its headset audio output is
 
 Reduce the game's render resolution or graphics settings and compare the same scene. A 4K desktop render can be substantially more expensive than a lower game resolution. VSync is already disabled on the bundled DXVK game presentation path. The headset refresh rate, compositor and any reprojection still have their own timing.
 
-## Crosshair or controller help is missing
+**Original (DirectX 8 + Windows Graphics Capture)** is available on Steam and 1.74. The game image must fit on the desktop monitor. If window capture is unavailable, the mod uses the Original capture path.
 
-The release default is **Crosshair off**. Enable it on the Modifiers page and save. Markers are used for normal firearm aiming; they are hidden in menus, native optics and scripted/action views where an aiming marker would be inappropriate.
+## Crosshair is missing
 
-**Controller help** is on by default. It appears beside tracked hands during normal gameplay and hides during menus, actions and optics. Restart VR after changing this setting. Holding **X** shows the action menu and health/ammunition information independently of Controller help.
+Turn on **Crosshair** in **Options > VR Settings**. Markers appear while aiming firearms in gameplay.
+
+Hold **Y** to view actions, health and ammunition.
 
 ## Recording a video
 
-Recording is an optional separate script, not a launcher page. Run `Record-Contracts-VR.cmd` from the installed mod folder before or after launching the game. The normal recording path includes the complete composited view: game, mod HUD, controller panels, native menus and cutscenes. It writes a continuous rectilinear **1920×1080 MP4**, with a 60 FPS output timeline by default. Source motion smoothness still depends on the game's actual frame rate.
+Run `Record-Contracts-VR.cmd` from the installed mod folder before or after launching the game. Gameplay recording follows the headset's first-person view with hands and the VR HUD. The MP4 also includes controller panels, native menus and cutscenes. Both **1920×1080** and **3840×2160** use a 60 FPS output timeline by default. Source motion smoothness still depends on the game's actual frame rate.
 
 The recorder requires **Python 3**, **FFmpeg**, and the Python `numpy` and `soundcard` packages for audio. These tools are not required to play the mod and are not installed automatically. FFmpeg must be available on PATH, or in the supported existing Virtual Desktop Streamer installation. Installing that application is not necessary when FFmpeg is already on PATH.
 
-The default output folder is `recordings` beside the mod. Recording follows the game's headset audio route. It does not record the microphone by default. To finish the MP4, focus the recording console and press **Enter** or **Q**; **Ctrl+C** also stops it. Wait for the final save message before closing the console. Loading screens do not end the recording.
+Leave the recorder open while playing. Press **Shift+F8** to start in 4K or **Shift+F10** to start in 1080p. Press **Shift+F11** to stop and save. These shortcuts work while the game is focused. A rising tone confirms the start and a descending tone confirms the stop. After `Saved:` appears, you can start another clip. The default output folder is `recordings` beside the mod. Recording follows the game's headset audio route. It does not record the microphone by default. Loading screens do not end the recording.
 
-Advanced options are available through `Record-VR.ps1`, for example `-NoAudio`, `-Seconds 60` or `-Output <path>`. Avoid `-GameOnly` if you want mod HUD/panels in the video.
+Advanced options are available through `Record-VR.ps1`, including `-NoAudio`, `-Seconds 60` and `-Output <path>`. Use `-Immediate -Resolution 4k` to start in 4K from the command line. In immediate mode, press **Enter** or **Q** in the recorder window to save. Use **Ctrl+C** to close the recorder. Avoid `-GameOnly` if you want mod HUD/panels in the video.
 
 ## Reporting a bug
 

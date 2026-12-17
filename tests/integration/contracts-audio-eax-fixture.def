@@ -1,0 +1,3 @@
+LIBRARY eax.dll
+EXPORTS
+    EAXDirectSoundCreate8@12 @6 NONAME
