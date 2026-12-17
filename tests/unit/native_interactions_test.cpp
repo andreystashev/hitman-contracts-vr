@@ -94,6 +94,7 @@ unsigned unarmedWitnessMessages=0,unarmedTargetNotices=0,unarmedArbiterTargets=0
 unsigned nativeStunCalls=0,nativeKnockoutActions=0;
 unsigned nativeKnockoutStops=0;
 unsigned physicsRemoved=0;
+unsigned levelPickups=0;
 NativeThrownHit::Damage lastStrikeMessage;
 void Check(bool okay,const char* label){++checks;if(!okay){std::printf("FAIL %s\n",label);std::exit(1);}}
 void __fastcall RemovePhysics(void* object,void*,const char* name){
@@ -290,6 +291,11 @@ std::uintptr_t __fastcall Find(void* object,void*,const char* name){
  if(reinterpret_cast<std::uintptr_t>(object)==image+0x48A000&&std::strcmp(name,"CheckVisible")==0)return image+0x484000;
  const auto body=image+0x436000;Write(body+4,reinterpret_cast<std::uintptr_t>(object));return body;}
 void __fastcall Velocity(void*,void*,const VelocityPayload* data){++velocityCalls;lastVelocity=*data;}
+void __thiscall LevelPickup(void* actor,std::uint32_t level,std::uint16_t event,void* object){
+ Check(reinterpret_cast<std::uintptr_t>(actor)==player&&level==0x5101&&event==0x42&&
+       reinterpret_cast<std::uintptr_t>(object)==item[0],"the level receives the acquired item and native pickup event");
+ ++levelPickups;
+}
 
 std::uintptr_t __fastcall Action(void*,void*,unsigned code){return code==9&&!dragActionReady?0:image+0x434000;}
 void Stub(unsigned rva,const void* function){auto* code=reinterpret_cast<unsigned char*>(image+rva);code[0]=0xE9;const std::int32_t distance=static_cast<std::int32_t>(reinterpret_cast<std::uintptr_t>(function)-(image+rva+5));std::memcpy(code+1,&distance,4);}
@@ -1334,10 +1340,19 @@ void Native(){
  Write(image+0x393DD0,image+0x446000);Write(image+0x446024,image+0x447000);Write(image+0x446028,image+0x447100);
  Write(image+0x447004,std::uint32_t(0x40001));Write(image+0x447104,image+0x434000);
  Write(image+0x434000,NativeProfile::Address(image,0x31A310));Write(image+0x434004,item[1]);
+ Check(!NativeInteractions::ReplacesPickup(0x40001),"the native pickup remains available without a level event sender");
+ sendLevelPickup=reinterpret_cast<std::uintptr_t>(&LevelPickup);
  Check(NativeInteractions::ReplacesPickup(0x40001)&&!NativeInteractions::ReplacesPickup(0x80001)&&stats.replacedPickupActions==1,
        "only a live native pickup token for a world firearm is removed from the action list");
+ Write(player+0xBBE,std::uint32_t(0x5101));Write(player+0x11C4,std::uint16_t(0x42));
+ NotifyLevelPickup(player,{refs[1],item[1]});
+ Check(!levelPickups,"a world item does not trigger a mission pickup event before ownership changes");
+ NotifyLevelPickup(player,{refs[0],item[0]});
+ Check(levelPickups==1,"the owned item is reported to the level");
+ Write(player+0xBBE,std::uint32_t(0));Write(player+0x11C4,std::uint16_t(0));
  Write(image+0x434000+0x3C,std::uint32_t(2));Write(image+0x434000+0xCF,std::uint32_t(0xE1484E3F));
  Check(!NativeInteractions::ReplacesPickup(0x40001),"the crash action's payload is never resolved as a pickup reference");
+ sendLevelPickup=0;
  Write(image+0x434000+0x3C,std::uint32_t(0));
  Stub(0x25EE0,reinterpret_cast<void*>(&FindDamage));Stub(0x3FCA0,reinterpret_cast<void*>(&ReceiveDamage));
  Hands::Pose samplePose{};samplePose.rotation[8]=1.f;
