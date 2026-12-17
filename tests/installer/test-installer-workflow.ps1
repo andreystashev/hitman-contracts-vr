@@ -52,7 +52,9 @@ try{
     }
     $taskMod=Get-Content -LiteralPath (Join-Path $taskFolder 'mod.ini') -Raw -Encoding UTF8
     Assert-Installer ($taskMod -match '(?m)^Crosshairs=0\s*$') 'crosshair defaults off'
-    Assert-Installer ($taskMod -match '(?m)^WristControlHints=1\s*$') 'controller hints default on'
+    Assert-Installer ($taskMod -match '(?m)^WristControlHints=0\s*$') 'legacy controller hints default off'
+    $taskVr=Get-Content -LiteralPath (Join-Path $taskFolder 'vr.ini') -Raw -Encoding UTF8
+    Assert-Installer ($taskVr -match '(?m)^PhysicalReload=1\s*$') 'physical reloading defaults on'
     $taskLauncher=Get-Content -LiteralPath (Join-Path $taskFolder 'launcher.ini') -Raw -Encoding UTF8
     Assert-Installer ($taskLauncher.Contains('GameExe='+(Join-Path $taskGame 'HitmanContracts.exe'))) 'selected game path is saved'
     Assert-Installer ($taskLauncher -match '(?m)^Connection=Auto\s*$') 'Automatic connection profile is ready by default'
@@ -88,7 +90,7 @@ function Invoke-ContractsRendererTrial {
         }
     }
     # Upgrades reset mod preferences while retaining unrelated user files.
-    $taskModified=$taskMod.Replace('Crosshairs=0','Crosshairs=1').Replace('WristControlHints=1','WristControlHints=0')
+    $taskModified=$taskMod.Replace('Crosshairs=0','Crosshairs=1').Replace('WristControlHints=0','WristControlHints=1')
     [IO.File]::WriteAllText((Join-Path $taskFolder 'mod.ini'),$taskModified,[Text.UTF8Encoding]::new($false))
     Add-Content -LiteralPath (Join-Path $taskFolder 'vr.ini') -Value "`r`n[Fixture]`r`nCustomSetting=42`r`nOpenXRRuntimeJson=stale-vdxr.json" -Encoding UTF8
     Add-Content -LiteralPath (Join-Path $taskFolder 'launcher.ini') -Value "`r`n[Fixture]`r`nRelocationSetting=preserve" -Encoding UTF8

@@ -53,6 +53,7 @@ BOOL WINAPI Unmap(LPCVOID){return TRUE;}
 #include "game/core/native_vr_settings.hpp"
 #include "game/character/native_body.hpp"
 #include "game/weapons/physical_reload.hpp"
+#include "game/weapons/native_shotgun_shell.hpp"
 #include <iterator>
 namespace ReloadImplementation {
 namespace NativeReload {
