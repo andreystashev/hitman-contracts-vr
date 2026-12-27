@@ -11,6 +11,8 @@ An unofficial VR mod for **Hitman: Contracts (2004)** on Windows. It adds native
 - Stereo rendering and frame transport improvements across Original, DXVK and D3D9On12, plus fixes to loading and interaction stability.
 - Optional first-person Record at 1080p60 or 4K60 with headset audio.
 
+If you enjoy this mod, you can **[support its development on Boosty](https://boosty.to/andreystashev)**.
+
 ## Install and play
 
 1. Install the original game and connect your PC VR headset. The mod supports Steam 1.75 and a specific legacy 1.74 executable.
